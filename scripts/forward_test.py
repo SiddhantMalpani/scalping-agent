@@ -28,6 +28,7 @@ STRAT_DIR = SKILL_ROOT / "knowledge_base" / "strategies"
 FWD_LOG = SKILL_ROOT / "knowledge_base" / "forward_test_log.jsonl"
 FWD_PENDING = SKILL_ROOT / "knowledge_base" / "forward_pending.json"
 FWD_PORTFOLIO = SKILL_ROOT / "knowledge_base" / "forward_portfolio.json"
+TRADE_LOG = SKILL_ROOT / "knowledge_base" / "trade_log.jsonl"
 
 STARTING_BALANCE = 1000.0
 
@@ -178,6 +179,8 @@ def resolve():
             "queued_ts": p["ts"],
         })
         with FWD_LOG.open("a") as f:
+            f.write(json.dumps(outcome, default=str) + "\n")
+        with TRADE_LOG.open("a") as f:
             f.write(json.dumps(outcome, default=str) + "\n")
 
         print(f"  [{name}] Trade {p['trade_id']}: {realized_r:+.3f}R = "
