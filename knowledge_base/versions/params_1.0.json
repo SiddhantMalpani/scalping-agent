@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "risk_per_trade_pct": 0.5,
+  "max_daily_trades": 5,
+  "max_daily_loss_pct": 2.0,
+  "min_rr": 1.5,
+  "sl_atr_mult": 1.2,
+  "min_sl_atr_mult": 0.8,
+  "max_sl_atr_mult": 2.5,
+  "tp1_r": 1.0,
+  "tp2_r": 2.0,
+  "tp1_close_pct": 50,
+  "tp2_close_pct": 30,
+  "runner_trail_atr_mult": 2.0,
+  "atr_floor": 0.1,
+  "atr_ceiling": 1.5,
+  "rsi_long_min": 40,
+  "rsi_long_max": 70,
+  "rsi_short_min": 30,
+  "rsi_short_max": 60,
+  "ema_pullback_atr_frac": 0.3,
+  "allowed_sessions": [
+    "LDN_OPEN",
+    "LDN",
+    "LDN_NY"
+  ],
+  "sentiment_long_min": -0.2,
+  "sentiment_short_max": 0.2,
+  "sentiment_veto_abs": 0.7,
+  "sentiment_boost_threshold": 0.3,
+  "sentiment_boost_size_mult": 1.2
+}

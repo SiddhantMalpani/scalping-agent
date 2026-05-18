@@ -1,0 +1,13 @@
+data_cache/
+backtest_results/
+__pycache__/
+*.pyc
+.env
+*.parquet
+*.pkl
+knowledge_base/forward_test_log.jsonl
+knowledge_base/forward_pending.json
+knowledge_base/forward_portfolio.json
+knowledge_base/pending_paper_trades.json
+knowledge_base/trade_log.jsonl
+.DS_Store
