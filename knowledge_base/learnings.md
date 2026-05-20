@@ -137,3 +137,48 @@ Format:
 
 **Changes:**
 - sl_atr_buffer -> 0.5
+
+## 2026-05-20 17:55 UTC — v2.8 (KEPT)
+
+**Before:** trades=186, win_rate=67.7%, expectancy=+0.450R, total=+83.78R, score=+2.465
+
+**After:** trades=186, win_rate=59.7%, expectancy=+0.575R, total=+106.87R, score=+3.149
+
+**Changes:**
+- tp1_r -> 1.5
+
+## 2026-05-20 17:56 UTC — v2.9 (KEPT)
+
+**Before:** trades=186, win_rate=59.7%, expectancy=+0.575R, total=+106.87R, score=+3.149
+
+**After:** trades=186, win_rate=59.7%, expectancy=+0.617R, total=+114.75R, score=+3.379
+
+**Changes:**
+- tp2_r -> 3.0
+
+## 2026-05-20 17:59 UTC — v3.4 (KEPT)
+
+**Before:** trades=13, win_rate=84.6%, expectancy=+0.959R, total=+12.47R, score=+3.458
+
+**After:** trades=38, win_rate=78.9%, expectancy=+0.781R, total=+29.69R, score=+4.278
+
+**Changes:**
+- toggle use_premium_discount -> False
+
+## 2026-05-20 18:00 UTC — v3.5 (KEPT)
+
+**Before:** trades=38, win_rate=78.9%, expectancy=+0.781R, total=+29.69R, score=+4.278
+
+**After:** trades=38, win_rate=73.7%, expectancy=+0.944R, total=+35.88R, score=+5.171
+
+**Changes:**
+- tp1_r -> 1.5
+
+## 2026-05-20 18:02 UTC — v3.6 (KEPT)
+
+**Before:** trades=38, win_rate=73.7%, expectancy=+0.944R, total=+35.88R, score=+5.171
+
+**After:** trades=39, win_rate=74.4%, expectancy=+0.970R, total=+37.82R, score=+5.313
+
+**Changes:**
+- toggle use_rsi_confluence -> False

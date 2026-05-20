@@ -1,0 +1,26 @@
+{
+  "strat1": {
+    "starting_balance": 1000.0,
+    "balance": 1000.0,
+    "total_trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "total_r": 0.0,
+    "total_pnl": 0.0,
+    "max_balance": 1000.0,
+    "max_drawdown_pct": 0.0,
+    "created": "2026-05-18T19:34:48.680494+00:00"
+  },
+  "strat2": {
+    "starting_balance": 1000.0,
+    "balance": 1000.0,
+    "total_trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "total_r": 0.0,
+    "total_pnl": 0.0,
+    "max_balance": 1000.0,
+    "max_drawdown_pct": 0.0,
+    "created": "2026-05-18T19:34:48.680503+00:00"
+  }
+}
