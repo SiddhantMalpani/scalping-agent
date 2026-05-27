@@ -18,22 +18,22 @@ For documentation of each primitive see `scripts/smc.py`.
 
 <!-- AUTO-START -->
 
-## Strategy v3.6  (auto-tuned)
+## Strategy v3.9  (auto-tuned)
 
-**Latest backtest:** 39 trades, win rate 74.4%, expectancy +0.970R, total +37.82R, max DD -2.37R, profit factor 4.75
+**Latest backtest:** 37 trades, win rate 83.8%, expectancy +1.238R, total +45.79R, max DD -1.27R, profit factor 8.56
 
-**Enabled components:** structure, liquidity, order_blocks, killzones, sentiment, model_a, model_b
+**Enabled components:** structure, liquidity, order_blocks, killzones, sentiment, rsi_confluence, model_a, model_b
 
-**Disabled components:** fvg, premium_discount, rsi_confluence, ema_confluence, rsi_confluence
+**Disabled components:** fvg, premium_discount, ema_confluence
 
 **Risk & exits**
 
 - Risk per trade: 0.5%
-- SL anchor: structural (sweep wick / OB edge / FVG edge) + 0.5× ATR buffer
+- SL anchor: structural (sweep wick / OB edge / FVG edge) + 0.2× ATR buffer
 - Min SL: 0.8× ATR, max: 3.0× ATR
 - TP1: 1.5R (close 50%)
 - TP2: 2.0R (close 30%)
-- Runner trail: 1.5× ATR
+- Runner trail: 2.5× ATR
 
 **Entry models**
 
@@ -49,7 +49,7 @@ For documentation of each primitive see `scripts/smc.py`.
 
 **Last auto-changes:**
 
-- toggle use_rsi_confluence -> False
+- toggle use_rsi_confluence -> True
 
 <!-- AUTO-END -->
 
