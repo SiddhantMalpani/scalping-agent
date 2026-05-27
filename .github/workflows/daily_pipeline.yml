@@ -1,0 +1,48 @@
+name: Daily Self-Improve + Forward Test + Email
+
+on:
+  schedule:
+    # 9:30 PM IST = 16:00 UTC, weekdays only
+    - cron: '0 16 * * 1-5'
+  workflow_dispatch: # manual trigger from GitHub UI
+
+permissions:
+  contents: write
+
+jobs:
+  daily-pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas numpy requests feedparser pyarrow
+
+      - name: Configure git
+        run: |
+          git config user.email "bot@xauusd.agent"
+          git config user.name "XAUUSD Bot"
+
+      - name: Run daily pipeline
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          cd $GITHUB_WORKSPACE
+          python scripts/daily_pipeline.py --backtest-days 30 --max-iter 3
+
+      - name: Push changes
+        run: |
+          git add -A
+          git diff --staged --quiet && echo "No changes" || (git commit -m "Daily pipeline $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git push)

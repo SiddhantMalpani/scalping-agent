@@ -1,0 +1,47 @@
+name: Forward Test (Scan + Resolve)
+
+on:
+  schedule:
+    # During London (07-10 UTC) and NY (13-15 UTC) sessions, weekdays
+    - cron: '0 7,8,9,10,13,14,15 * * 1-5'
+  workflow_dispatch: # manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  forward-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_PAT }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install pandas numpy requests feedparser pyarrow
+
+      - name: Configure git
+        run: |
+          git config user.email "bot@xauusd.agent"
+          git config user.name "XAUUSD Bot"
+
+      - name: Run forward test scan
+        env:
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        working-directory: scripts
+        run: |
+          python forward_test.py || true
+          python forward_test.py --resolve || true
+
+      - name: Push results
+        run: |
+          git add -A
+          git diff --staged --quiet && echo "No changes" || (git commit -m "Forward test $(date -u +%Y-%m-%dT%H:%M:%SZ)" && git push)
